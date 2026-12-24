@@ -26,6 +26,7 @@ class GeneratorLocalDevice extends Homey.Device {
 
   async onInit() {
     this._pollTimer = null;
+    this._timeouts = new Set();
     this._pollBusy = false;
     this._pollCount = 0;
     this._statusCode = null;
@@ -44,15 +45,15 @@ class GeneratorLocalDevice extends Homey.Device {
       if (value) await this.api.start();
       else await this.api.stop();
       // The engine takes a few seconds to report the new state
-      this.homey.setTimeout(() => this.poll(true).catch(this.error), 5000);
+      this._scheduleTimeout(() => this.poll(true).catch(this.error), 5000);
     });
     this.registerCapabilityListener('standby_enabled', async value => {
       await this.api.setStandby(value);
-      this.homey.setTimeout(() => this.poll(true).catch(this.error), 3000);
+      this._scheduleTimeout(() => this.poll(true).catch(this.error), 3000);
     });
     this.registerCapabilityListener('button.exercise', async () => {
       await this.api.exerciseNow();
-      this.homey.setTimeout(() => this.poll(true).catch(this.error), 5000);
+      this._scheduleTimeout(() => this.poll(true).catch(this.error), 5000);
     });
     this.registerCapabilityListener('button.sync_clock', async () => {
       await this.syncClock();
@@ -383,7 +384,7 @@ class GeneratorLocalDevice extends Homey.Device {
 
   async onSettings({ newSettings, changedKeys }) {
     if (['host', 'username', 'password'].some(k => changedKeys.includes(k))) {
-      this.homey.setTimeout(() => {
+      this._scheduleTimeout(() => {
         this.api = new CumminsLocalApi(newSettings.host, newSettings.username, newSettings.password);
         // Correcting the address or password is the user telling us the old
         // failures are fixed — clear the backoff and force the retry, or
@@ -409,12 +410,32 @@ class GeneratorLocalDevice extends Homey.Device {
     }
   }
 
+  _scheduleTimeout(fn, delayMs) {
+    const handle = this.homey.setTimeout(() => {
+      if (this._timeouts) this._timeouts.delete(handle);
+      fn();
+    }, delayMs);
+    if (this._timeouts) this._timeouts.add(handle);
+    return handle;
+  }
+
+  _clearTimers() {
+    if (this._pollTimer) {
+      this.homey.clearInterval(this._pollTimer);
+      this._pollTimer = null;
+    }
+    if (this._timeouts) {
+      for (const handle of this._timeouts) this.homey.clearTimeout(handle);
+      this._timeouts.clear();
+    }
+  }
+
   async onDeleted() {
-    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
+    this._clearTimers();
   }
 
   async onUninit() {
-    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
+    this._clearTimers();
   }
 
 }

@@ -1,4 +1,4 @@
-# Cummins Generator — Homey Pro app
+# Cummins Generator Connect — Homey Pro app
 
 Homey SDK v3 app, plain JavaScript, **zero runtime npm dependencies** (all
 HTTP via `lib/http.js` on Node built-ins — keep it that way).

@@ -8,7 +8,7 @@ and 157618 is already baked into the app manifest as
 **Subject:**
 
 ```
-[APP][Pro] Cummins Generator (Unofficial)
+[APP][Pro] Cummins Generator Connect
 ```
 
 `[APP][Pro]` is the Homey convention for a Pro-only app topic, and the name
@@ -19,7 +19,7 @@ thing.
 
 ## Post body (paste from here down)
 
-# Cummins Generator (Unofficial)
+# Cummins Generator Connect
 
 Your standby generator is the one appliance in the house you *hope* never
 runs — which is exactly why you want to know it's healthy before the night it
@@ -38,12 +38,12 @@ Flow.
 
 The app ships two, and picking the right one is the only fiddly part of setup.
 
-**Generator (Connect Cloud)** — if you currently check your generator in the
+**Connect Cloud Generator** — if you currently check your generator in the
 **Cummins ConnectCloud phone app**, this is you. Covers QuietConnect and
 anything else that account can see. Sign in with the same e-mail and
 password; only the resulting session token is stored, never your password.
 
-**Generator (Local, RS-series)** — if your generator has an **Ethernet port
+**Local RS-Series Generator** — if your generator has an **Ethernet port
 and a web page you can open on your LAN** (older RS models with the
 web-interface card), use this one. It's the better experience: no internet, no
 cloud account, faster updates, and it can set the exercise schedule. Pairing

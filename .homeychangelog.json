@@ -1,5 +1,8 @@
 {
   "1.0.1": {
     "en": "First release.\n\n• Monitor your Cummins home standby generator — through Cummins Connect Cloud, or locally over your LAN for older RS-series models.\n• Start, stop and run an exercise from the device tile or a Flow.\n• Alarms for faults, a missed weekly self-test, and a generator that has stopped checking in.\n• Insights history on every value, a dashboard widget, and estimated power output and energy produced.\n\nUnofficial community app — not affiliated with, endorsed by, or supported by Cummins Inc."
+  },
+  "1.0.2": {
+    "en": "Renamed to Cummins Generator Connect, replaced illustrated app and driver artwork with real Cummins product photographs, updated widget previews to 1024×1024 transparent cards, added MIT license and upstream attribution, and cleaned up device timer handling."
   }
 }

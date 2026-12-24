@@ -8,9 +8,25 @@ This file is the developer-facing history. `.homeychangelog.json` is the
 short, user-facing text shown in the Homey App Store, and must be updated
 alongside it for every released version.
 
-## [Unreleased]
+## [1.0.2] — 2026-12-24
+
+### Added
+
+- Added the MIT LICENSE file that the README already linked to, with
+  Grant Lutz's copyright and the upstream copyright of Travis Brown
+  (tebrown/cummins_hacs, MIT), whose code lib/CumminsApi.js and
+  lib/AuraAuth.js are ported from. Credited Travis Brown under
+  contributors.developers in the app manifest.
 
 ### Changed
+
+- Renamed the app to **Cummins Generator Connect** (Grant's decision,
+  2026-12-24), following the same `<Name> Connect` scheme as his other Homey
+  apps. The app id, folder and repository are unchanged. README, docs, the
+  forum topic draft and the settings page title now use the new name, and the
+  README and forum draft now use the current driver names (**Connect Cloud
+  Generator**, **Local RS-Series Generator**). The not-affiliated-with-Cummins
+  disclaimers are unchanged.
 
 App Store certification feedback (submission 1 was rejected):
 
@@ -32,10 +48,14 @@ App Store certification feedback (submission 1 was rejected):
 - The Connect Cloud driver icon is now cloud-led, so it reads as distinct
   from the app icon rather than a near-duplicate.
 
-### Still outstanding
-
-- App and driver images must be photographs rather than illustrations. See
-  `docs/PUBLISHING.md`.
+- Replaced the illustrated app and driver images with real Cummins home
+  standby generator photographs (lifestyle photo for the app image; two
+  distinct studio angles on white backgrounds for the Connect Cloud and Local
+  RS-Series drivers).
+- Replaced the 560×160 opaque widget previews with 1024×1024 transparent
+  light and dark preview cards.
+- Tracked delayed device timeouts in both drivers and cleared them on
+  `onUninit`/`onDeleted`.
 
 ## [1.0.1] — 2026-07-27
 

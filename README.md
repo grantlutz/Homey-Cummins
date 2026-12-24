@@ -1,4 +1,4 @@
-# Cummins Generator (Unofficial) — Homey Pro app
+# Cummins Generator Connect — Homey Pro app
 
 > **This is an unofficial community app.** It is not affiliated with,
 > endorsed by, or supported by Cummins Inc. "Cummins" and "QuietConnect" are
@@ -25,8 +25,8 @@ App id: `io.github.grantlutz.cummins`
 
 | Driver | For | Data source | Control |
 |---|---|---|---|
-| **Generator (Connect Cloud)** | QuietConnect / anything in the ConnectCloud app | Cummins cloud API | Start/stop, exercise, fault reset |
-| **Generator (Local, RS-series)** | Older RS models with the web-interface card | Your LAN, no internet | Full (confirmed protocol) |
+| **Connect Cloud Generator** | QuietConnect / anything in the ConnectCloud app | Cummins cloud API | Start/stop, exercise, fault reset |
+| **Local RS-Series Generator** | Older RS models with the web-interface card | Your LAN, no internet | Full (confirmed protocol) |
 
 You can pair both, and multiple generators of each.
 
@@ -104,7 +104,7 @@ Use `homey app run` instead of `install` if you want live logs while testing
 
 ### Connect Cloud generators
 
-1. On Homey: **Devices → + → Cummins Generator → Generator (Connect Cloud)**.
+1. On Homey: **Devices → + → Cummins Generator Connect → Connect Cloud Generator**.
 2. Enter your Cummins ConnectCloud e-mail and password.
 3. Pick your generator from the list. Accounts with several generators can
    add each one.
@@ -146,7 +146,7 @@ device, its history, or your Flows.
 ### Local RS-series generators
 
 1. Give the generator a fixed IP (DHCP reservation on your router).
-2. **Devices → + → Cummins Generator → Generator (Local, RS-series)**.
+2. **Devices → + → Cummins Generator Connect → Local RS-Series Generator**.
 3. Enter its IP address and web credentials — the factory default is
    `admin` / `cummins`.
 
@@ -232,7 +232,7 @@ water heater.
 | Status enums shown as raw numbers | `gensetStatus` / `loadStatus` / `powerSource` have never been decoded by anyone. They're exposed raw in settings — if you can correlate them with what the Cummins app shows, please open an issue. |
 
 App-wide status for all generators is on the app's settings page:
-**More → Apps → Cummins Generator → Configure**.
+**More → Apps → Cummins Generator Connect → Configure**.
 
 ---
 

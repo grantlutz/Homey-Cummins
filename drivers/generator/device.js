@@ -14,6 +14,7 @@ class GeneratorDevice extends Homey.Device {
   async onInit() {
     this.assetId = this.getData().id;
     this._pollTimer = null;
+    this._timeouts = new Set();
     this._pollBusy = false;
     this._remoteEnabled = null;
     this._failCount = 0;
@@ -405,7 +406,7 @@ class GeneratorDevice extends Homey.Device {
     }
     this.log(`Sent ${commandName}`);
     // Re-poll shortly to reflect the (possible) state change
-    this.homey.setTimeout(() => this.poll().catch(this.error), 15 * 1000);
+    this._scheduleTimeout(() => this.poll().catch(this.error), 15 * 1000);
   }
 
   /**
@@ -479,21 +480,41 @@ class GeneratorDevice extends Homey.Device {
     if (changedKeys.includes('commands_enabled')) {
       // getSetting() still returns the old value inside onSettings, so apply
       // the change on the next tick once Homey has committed it.
-      this.homey.setTimeout(() => this._syncCommandCapability().catch(this.error), 500);
+      this._scheduleTimeout(() => this._syncCommandCapability().catch(this.error), 500);
     }
     if (changedKeys.includes('stale_hours') || changedKeys.includes('exercise_overdue_days')) {
       // Forced: the user just changed a threshold and expects to see the
       // alarm re-evaluate, even if a backoff is currently in effect.
-      this.homey.setTimeout(() => this.poll(true).catch(this.error), 1000);
+      this._scheduleTimeout(() => this.poll(true).catch(this.error), 1000);
+    }
+  }
+
+  _scheduleTimeout(fn, delayMs) {
+    const handle = this.homey.setTimeout(() => {
+      if (this._timeouts) this._timeouts.delete(handle);
+      fn();
+    }, delayMs);
+    if (this._timeouts) this._timeouts.add(handle);
+    return handle;
+  }
+
+  _clearTimers() {
+    if (this._pollTimer) {
+      this.homey.clearInterval(this._pollTimer);
+      this._pollTimer = null;
+    }
+    if (this._timeouts) {
+      for (const handle of this._timeouts) this.homey.clearTimeout(handle);
+      this._timeouts.clear();
     }
   }
 
   async onDeleted() {
-    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
+    this._clearTimers();
   }
 
   async onUninit() {
-    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
+    this._clearTimers();
   }
 
 }
